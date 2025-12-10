@@ -1,0 +1,15 @@
+{
+  "name": "careerlens",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "mobile",
+    "backend"
+  ],
+  "scripts": {
+    "mobile:start": "cd mobile && npm start",
+    "backend:dev": "cd backend && npm run dev",
+    "ml:start": "cd ml-service && python src/main.py"
+  }
+}
+

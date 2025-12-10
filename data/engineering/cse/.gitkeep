@@ -1,0 +1,8 @@
+# COMPUTER SCIENCE ENGINEERING DATA
+# 
+# Data files for CSE department (graduation numbers, placement stats).
+# CSV/JSON files with historical data will be stored here.
+# 
+# Why in data/engineering/cse/: Organized by department within career path.
+# Makes it easy to find data for specific departments.
+

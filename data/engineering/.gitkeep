@@ -1,0 +1,8 @@
+# ENGINEERING DATA FOLDER
+# 
+# This folder will contain engineering department data files (CSV, JSON).
+# Data for CSE, ECE, Mechanical, etc. will be stored here.
+# 
+# Why here: Organized by career path (engineering, mbbs, commerce, etc.).
+# Makes it easy to find and manage data for each career path.
+
