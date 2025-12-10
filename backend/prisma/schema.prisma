@@ -1,0 +1,57 @@
+/**
+ * PRISMA DATABASE SCHEMA
+ * 
+ * Defines the database structure using Prisma schema language.
+ * Prisma uses this file to generate database models and migrations.
+ * 
+ * Why in prisma/: Prisma requires schema.prisma in the prisma folder.
+ * This file defines all database tables, relationships, and data types.
+ */
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Department {
+  id          String   @id @default(uuid())
+  name        String
+  category    String   // engineering, mbbs, commerce, etc.
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  statistics  Statistics[]
+  predictions Prediction[]
+}
+
+model Statistics {
+  id             String     @id @default(uuid())
+  departmentId   String
+  year           Int
+  totalGraduated Int
+  placed         Int
+  unplaced       Int
+  placementRate  Float
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  
+  department     Department @relation(fields: [departmentId], references: [id])
+}
+
+model Prediction {
+  id              String     @id @default(uuid())
+  departmentId    String
+  year            Int
+  predictedPlaced Int
+  predictedUnplaced Int
+  confidence      Float
+  createdAt       DateTime   @default(now())
+  
+  department      Department @relation(fields: [departmentId], references: [id])
+}
+
