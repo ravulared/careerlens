@@ -12,7 +12,6 @@ __pycache__/
 *.so
 .Python
 *.egg-info/
-dist/
 *.egg
 .venv/
 venv/
@@ -23,6 +22,8 @@ venv.bak/
 .pytest_cache/
 .coverage
 htmlcov/
+.mypy_cache/
+*.ipynb_checkpoints/
 
 # Environment variables
 .env
@@ -51,10 +52,8 @@ android/
 *.key
 *.mobileprovision
 *.orig.*
-web-build/
 
-# TypeScript
-*.tsbuildinfo
+# TypeScript (tsbuildinfo already covered in Build outputs)
 
 # Prisma
 .prisma/
@@ -83,7 +82,6 @@ coverage/
 .idea/
 *.swp
 *.swo
-*~
 .project
 .classpath
 .settings/
@@ -120,7 +118,6 @@ $RECYCLE.BIN/
 *.msp
 
 # Linux
-*~
 .fuse_hidden*
 .directory
 .Trash-*

@@ -1,0 +1,25 @@
+/**
+ * ERROR HANDLER MIDDLEWARE
+ * 
+ * Global error handling middleware for Express.
+ * Framework-level error handling logic.
+ * 
+ * Why in core/middleware/: Core framework-level middleware
+ * that applies across all modules.
+ */
+
+import { Request, Response, NextFunction } from 'express';
+
+export const errorHandler = (
+  err: Error,
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  console.error('Error:', err);
+  res.status(500).json({
+    error: 'Internal server error',
+    message: process.env.NODE_ENV === 'development' ? err.message : undefined,
+  });
+};
+
