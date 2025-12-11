@@ -9,14 +9,10 @@ Keeps API layer separate from business logic and models.
 """
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from src.core.validators.request_validators import PredictionRequest
+from src.services.predictor import get_predictions
 
 app = FastAPI()
-
-class PredictionRequest(BaseModel):
-    department_id: str
-    years: list[int]
-    historical_data: dict
 
 @app.post("/predict")
 async def predict(request: PredictionRequest):
@@ -29,8 +25,11 @@ async def predict(request: PredictionRequest):
     Returns:
         Predictions for requested years
     """
-    # Route handler will be implemented here
-    pass
+    try:
+        predictions = await get_predictions(request.department_id, request.years)
+        return {"data": predictions}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/health")
 async def health_check():
